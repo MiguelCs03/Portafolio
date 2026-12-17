@@ -33,12 +33,12 @@
     <!-- Fixed 3D WebGL Laptop Stage (Desktop Full Stage / Mobile Compact Preview) -->
     <div
       #canvasHost
-      class="hidden lg:block absolute inset-0 z-10 cursor-grab active:cursor-grabbing"
+      class="laptop-canvas absolute inset-0 z-10 cursor-grab active:cursor-grabbing"
     ></div>
 
     <!-- ========================= DESKTOP PHASE 1: HERO & BACK LID ========================= -->
     <div
-      class="relative z-20 max-w-container-max w-full mx-auto px-gutter pt-28 pb-16 lg:pt-20 lg:pb-0 pointer-events-none"
+      class="relative z-20 max-w-container-max w-full mx-auto px-gutter pt-4 pb-16 lg:pt-20 lg:pb-0 pointer-events-none"
       [style.opacity]="heroOpacity()"
       [style.transform]="'translateY(' + (-scrollProgress() * 140) + 'px)'"
       [class.lg:pointer-events-none]="scrollProgress() > 0.16"
@@ -54,11 +54,12 @@
           </div>
 
           <header class="space-y-2.5">
+            <p class="hero-nameplate">MIGUEL ANGEL CESARY <span>／</span> PORTAFOLIO 2026</p>
             <p class="font-code-sm text-xs text-primary tracking-[0.22em] uppercase font-bold">
               {{ langService.t().hero.subtitle }}
             </p>
             <h1
-              class="font-headline-xl text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.08] text-on-surface"
+              class="font-headline-xl text-4xl sm:text-5xl xl:text-7xl font-extrabold tracking-[-0.055em] leading-[0.98] text-on-surface hero-title"
             >
               {{ langService.t().hero.titleLine1 }}<br />
               <span
@@ -206,6 +207,8 @@
         </div>
       </div>
     </div>
+
+    <div class="laptop-mobile-hint"><span class="material-symbols-outlined">360</span> Vista 3D interactiva</div>
 
     <!-- ========================= DESKTOP PHASE 2: OPEN SCREEN CAPTION ========================= -->
     @if (screenTitleOpacity() > 0.02) {

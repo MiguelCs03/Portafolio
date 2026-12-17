@@ -1,0 +1,10 @@
+#experience .glass-card {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--bg-container) 92%, var(--color-primary) 8%), var(--bg-container));
+  box-shadow: 0 18px 52px rgba(0, 0, 0, .12), inset 0 1px rgba(255, 255, 255, .08);
+}
+
+#experience .glass-card:hover { transform: translateX(6px); }
+
+@media (max-width: 639px) {
+  #experience .glass-card:hover { transform: translateY(-3px); }
+}

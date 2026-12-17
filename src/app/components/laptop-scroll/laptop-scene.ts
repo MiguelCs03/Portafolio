@@ -335,7 +335,7 @@ export function createLaptopRig(container: HTMLElement): LaptopRig {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-  camera.position.set(0, 0.5, 7.6);
+  camera.position.set(0, 0.35, 7.15);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setSize(width, height);
@@ -587,25 +587,26 @@ export function createLaptopRig(container: HTMLElement): LaptopRig {
     const exitT = smoothstep(0.88, 1.0, p);
 
     // Position across scroll
-    const heroX = isDesktop ? 1.55 : 0;
+    const heroX = isDesktop ? 2.15 : 0;
     const centerX = lerp(heroX, 0, smoothstep(0.14, 0.36, p));
     const explodedX = lerp(centerX, isDesktop ? 1.2 : 0, explodeT);
     const posX = lerp(explodedX, 0, exitT);
 
-    const baseHeroY = isDesktop ? -0.1 : -0.35;
+    const baseHeroY = isDesktop ? -0.1 : 0.05;
     const posY = lerp(baseHeroY, 0.12, openT) + exitT * 2.2 + Math.sin(time * 1.4) * 0.045;
 
     root.position.set(posX, posY, lerp(0, 0.35, openT) - explodeT * 0.5);
 
     // Laptop rotations:
     // Closed hero pose tilts top cover toward viewer so MC emblem shines clearly
-    const rotX = lerp(0.82, 0.26, openT) + explodeT * 0.24 + pointerY * 0.08 + dragY;
-    const rotY = lerp(-0.46, 0.08, openT) - explodeT * 0.68 + pointerX * 0.12 + dragX;
-    const rotZ = lerp(0.14, 0, openT) - explodeT * 0.14;
+    const idleMotion = 1 - explodeT;
+    const rotX = lerp(0.82, 0.26, openT) + explodeT * 0.24 + pointerY * 0.08 + dragY + Math.sin(time * 0.7) * 0.025 * idleMotion;
+    const rotY = lerp(-0.46, 0.08, openT) - explodeT * 0.68 + pointerX * 0.12 + dragX + Math.sin(time * 0.48) * 0.075 * idleMotion;
+    const rotZ = lerp(0.14, 0, openT) - explodeT * 0.14 + Math.cos(time * 0.55) * 0.018 * idleMotion;
 
     root.rotation.set(rotX, rotY, rotZ);
 
-    const baseScale = isDesktop ? 1.0 : 0.72;
+    const baseScale = isDesktop ? 1.18 : 0.98;
     const scale = baseScale * lerp(1.0, 1.08, openT) * (1 - explodeT * 0.12) * (1 - exitT * 0.35);
     root.scale.setScalar(scale);
 

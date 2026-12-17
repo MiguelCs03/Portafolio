@@ -28,24 +28,25 @@ export class Portfolio implements OnInit {
 
   ngOnInit() {
     this.analytics.init();
-
-    const progressInterval = setInterval(() => {
-      if (this.progress < 100) {
-        this.progress += 5;
-        this.cdr.detectChanges();
-      }
-    }, 75);
-
+    if (sessionStorage.getItem('portfolio:seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.skipPreloader();
+      return;
+    }
+    sessionStorage.setItem('portfolio:seen', '1');
+    this.progress = 100;
     setTimeout(() => {
-      clearInterval(progressInterval);
-      this.progress = 100;
       this.isLoading = false;
       this.cdr.detectChanges();
-    }, 1800);
-
+    }, 120);
     setTimeout(() => {
       this.showPreloader = false;
       this.cdr.detectChanges();
-    }, 2500);
+    }, 420);
+  }
+
+  skipPreloader(): void {
+    this.progress = 100;
+    this.isLoading = false;
+    this.showPreloader = false;
   }
 }

@@ -92,15 +92,13 @@ export class LaptopScroll implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.isDesktop = window.innerWidth >= 1024;
-    if (this.isDesktop) {
-      this.rig = createLaptopRig(this.canvasHostRef.nativeElement);
-    }
+    this.rig = createLaptopRig(this.canvasHostRef.nativeElement);
     this.updateTargetProgress();
 
     const startTime = performance.now();
     const tick = (now: number) => {
       this.rafId = requestAnimationFrame(tick);
-      if (!this.rig || !this.isDesktop) return;
+      if (!this.rig) return;
 
       this.currentProgress += (this.targetProgress - this.currentProgress) * 0.085;
       this.smoothPointerX += (this.pointerX - this.smoothPointerX) * 0.08;
@@ -143,7 +141,7 @@ export class LaptopScroll implements AfterViewInit, OnDestroy {
   @HostListener('window:resize')
   onWindowResize(): void {
     this.isDesktop = window.innerWidth >= 1024;
-    if (this.isDesktop && !this.rig) {
+    if (!this.rig) {
       this.rig = createLaptopRig(this.canvasHostRef.nativeElement);
     }
     const host = this.canvasHostRef.nativeElement;
