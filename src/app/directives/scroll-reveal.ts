@@ -1,52 +1,89 @@
-import { Directive, ElementRef, Renderer2, OnInit, OnDestroy, Input } from '@angular/core';
+import { Directive, ElementRef, Input, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 
 @Directive({
   selector: '[appScrollReveal]',
+  standalone: true,
 })
 export class ScrollReveal implements OnInit, OnDestroy {
-  private observer!: IntersectionObserver;
+  private observer: IntersectionObserver | null = null;
+  private revealTimeout: ReturnType<typeof setTimeout> | null = null;
+  private revealed = false;
 
-  @Input() revealDelay = 0; // optional delay in milliseconds
+  @Input() revealDelay = 0;
 
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
+  constructor(
+    private readonly el: ElementRef<HTMLElement>,
+    private readonly renderer: Renderer2,
+  ) {}
 
-  ngOnInit() {
-    // Initial hidden state with a slight downward translation
-    this.renderer.setStyle(this.el.nativeElement, 'opacity', '0');
-    this.renderer.setStyle(this.el.nativeElement, 'transform', 'translateY(25px)');
-    
-    // Set transitions using premium cubic-bezier easing for smooth elegant feel
+  ngOnInit(): void {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const node = this.el.nativeElement;
+
+    // If element is already near/above the viewport on load, keep it visible immediately
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.98) {
+      this.revealed = true;
+      return;
+    }
+
+    this.renderer.setStyle(node, 'opacity', '0');
+    this.renderer.setStyle(node, 'transform', 'translateY(14px)');
     this.renderer.setStyle(
-      this.el.nativeElement,
+      node,
       'transition',
-      'opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1)'
+      'opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
     );
 
     this.observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              this.renderer.setStyle(this.el.nativeElement, 'opacity', '1');
-              this.renderer.setStyle(this.el.nativeElement, 'transform', 'translateY(0)');
-            }, this.revealDelay);
-
-            this.observer.unobserve(this.el.nativeElement);
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            this.reveal();
           }
-        });
+        }
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -30px 0px' // triggers slightly before entering the full screen
-      }
+        threshold: 0.01,
+        rootMargin: '0px 0px 80px 0px',
+      },
     );
 
-    this.observer.observe(this.el.nativeElement);
+    this.observer.observe(node);
   }
 
-  ngOnDestroy() {
-    if (this.observer) {
-      this.observer.disconnect();
+  private reveal(): void {
+    if (this.revealed) return;
+    this.revealed = true;
+    const node = this.el.nativeElement;
+    const delay = Math.min(this.revealDelay, 120);
+
+    const apply = () => {
+      this.renderer.setStyle(node, 'opacity', '1');
+      this.renderer.setStyle(node, 'transform', 'translateY(0)');
+    };
+
+    if (delay > 0) {
+      this.revealTimeout = setTimeout(apply, delay);
+    } else {
+      apply();
     }
+
+    this.observer?.unobserve(node);
+  }
+
+  ngOnDestroy(): void {
+    if (this.revealTimeout) {
+      clearTimeout(this.revealTimeout);
+    }
+    this.observer?.disconnect();
   }
 }

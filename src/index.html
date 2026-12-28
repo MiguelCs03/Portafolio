@@ -1,40 +1,115 @@
-<!doctype html>
-<html class="dark" lang="es">
+﻿<!doctype html>
+<html lang="es" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Miguel Angel Cesary Sorioco | Full Stack AI Engineer</title>
+    <title>Miguel Cesary | Full Stack Developer — Backend, Microservicios &amp; Cloud</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Miguel Angel Cesary Sorioco, ingeniero de sistemas y desarrollador full stack. Experiencia con Angular, NestJS, AWS, Laravel y Flutter." />
-    <meta name="theme-color" content="#07090e" />
+    <meta
+      name="description"
+      content="Miguel Angel Cesary Sorioco — Full Stack Developer en Santa Cruz de la Sierra, Bolivia. Especializado en backend con NestJS, TypeScript, PostgreSQL, Angular, Flutter y AWS."
+    />
+    <meta name="author" content="Miguel Angel Cesary Sorioco" />
+    <meta name="theme-color" content="#FAFAF8" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Miguel Angel Cesary | Full Stack Developer" />
-    <meta property="og:description" content="Portafolio técnico de Miguel Angel Cesary Sorioco." />
-    <meta property="og:url" content="https://miguelcesary.vercel.app/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Miguel Angel Cesary | Full Stack Developer" />
-    <meta name="twitter:description" content="Portafolio técnico de Miguel Angel Cesary Sorioco." />
-    <link rel="canonical" href="https://miguelcesary.vercel.app/" />
+    <meta property="og:locale" content="es_BO" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Miguel Cesary" />
+    <meta
+      property="og:title"
+      content="Miguel Cesary | Full Stack Developer — Backend &amp; Cloud"
+    />
+    <meta
+      property="og:description"
+      content="Portafolio profesional de Miguel Angel Cesary Sorioco. Microservicios, plataformas en producción, aplicaciones móviles y soluciones cloud."
+    />
+    <meta property="og:url" content="https://miguelcesary.dev/" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Miguel Cesary | Full Stack Developer — Backend &amp; Cloud"
+    />
+    <meta
+      name="twitter:description"
+      content="Desarrollo software en producción: microservicios con NestJS, plataformas web con Angular, aplicaciones Flutter y despliegues en AWS."
+    />
+
+    <link rel="canonical" href="https://miguelcesary.dev/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Prevent theme flash before Angular boots -->
+    <script>
+      (function () {
+        try {
+          var saved =
+            localStorage.getItem('portfolio:theme') || localStorage.getItem('theme');
+          if (saved === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.dataset.theme = 'light';
+            document.documentElement.classList.remove('dark');
+          }
+          var lang = localStorage.getItem('portfolio:lang');
+          if (lang === 'en' || lang === 'es') {
+            document.documentElement.lang = lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link
-      href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.min.css"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300..600&display=swap"
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
       rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"
     />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Miguel Angel Cesary Sorioco","jobTitle":"Full Stack Developer","url":"https://miguelcesary.vercel.app/","email":"mailto:mangelcs2003@gmail.com","sameAs":["https://www.linkedin.com/in/miguel-cesary/","https://github.com/MiguelCs03"]}</script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"/>
+
+    <!-- Structured Data (JSON-LD Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Miguel Angel Cesary Sorioco",
+        "alternateName": "Miguel Cesary",
+        "jobTitle": "Full Stack Developer",
+        "description": "Full Stack Developer especializado en backend, microservicios, integración de sistemas, desarrollo web y despliegues cloud.",
+        "url": "https://miguelcesary.dev/",
+        "email": "mailto:mangelcs2003@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Santa Cruz de la Sierra",
+          "addressCountry": "BO"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Autónoma Gabriel René Moreno"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Multicenter"
+        },
+        "sameAs": [
+          "https://github.com/MiguelCs03",
+          "https://www.linkedin.com/in/miguel-cesary/"
+        ]
+      }
+    </script>
   </head>
-  <body class="selection:bg-primary-container selection:text-on-primary">
+  <body>
     <app-root></app-root>
   </body>
 </html>

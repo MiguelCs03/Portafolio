@@ -1,6 +1,42 @@
 @import 'tailwindcss';
 
+/* ==========================================================================
+   Editorial Design System Tokens (Light-First + Graphite Dark)
+   ========================================================================== */
 :root {
+  --mc-bg: #fafaf8;
+  --mc-bg-subtle: #f2f3ef;
+  --mc-bg-elevated: #ffffff;
+  --mc-surface: #ffffff;
+  --mc-surface-muted: #f5f6f3;
+  --mc-ink: #141b24;
+  --mc-ink-muted: #4b586b;
+  --mc-ink-subtle: #667385;
+  --mc-navy: #172b46;
+  --mc-navy-hover: #0f1f34;
+  --mc-on-navy: #fafaf8;
+  --mc-accent: #1f5c70;
+  --mc-accent-hover: #174859;
+  --mc-accent-soft: rgba(31, 92, 112, 0.08);
+  --mc-accent-border: rgba(31, 92, 112, 0.24);
+  --mc-warm: #94633e;
+  --mc-warm-soft: rgba(148, 99, 62, 0.09);
+  --mc-border: #e3e6ea;
+  --mc-border-strong: #c8cfd8;
+  --mc-header-bg: rgba(250, 250, 248, 0.86);
+  --mc-shadow-sm: 0 1px 2px rgba(20, 27, 36, 0.04);
+  --mc-shadow-md: 0 12px 32px -12px rgba(20, 27, 36, 0.09), 0 2px 6px -1px rgba(20, 27, 36, 0.04);
+  --mc-shadow-lg: 0 24px 60px -20px rgba(20, 27, 36, 0.16);
+  --mc-font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mc-font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mc-container: 1200px;
+  --mc-gutter: clamp(1.25rem, 4.5vw, 3rem);
+  --mc-radius-sm: 6px;
+  --mc-radius-md: 10px;
+  --mc-radius-lg: 14px;
+
+  /* Preserved tokens for /admin and /legacy compatibility */
   --bg-primary: #f8fafc;
   --bg-container: #ffffff;
   --text-primary: #0f172a;
@@ -11,7 +47,33 @@
   --preloader-bg: #07090e;
 }
 
-.dark {
+.dark,
+[data-theme='dark'] {
+  --mc-bg: #12151a;
+  --mc-bg-subtle: #171b22;
+  --mc-bg-elevated: #1c212a;
+  --mc-surface: #1a1f27;
+  --mc-surface-muted: #1e242e;
+  --mc-ink: #eef1f5;
+  --mc-ink-muted: #a6b2c2;
+  --mc-ink-subtle: #7f8d9f;
+  --mc-navy: #eef1f5;
+  --mc-navy-hover: #ffffff;
+  --mc-on-navy: #12151a;
+  --mc-accent: #6eb6cc;
+  --mc-accent-hover: #8ac8db;
+  --mc-accent-soft: rgba(110, 182, 204, 0.12);
+  --mc-accent-border: rgba(110, 182, 204, 0.28);
+  --mc-warm: #c9976e;
+  --mc-warm-soft: rgba(201, 151, 110, 0.12);
+  --mc-border: rgba(238, 241, 245, 0.1);
+  --mc-border-strong: rgba(238, 241, 245, 0.2);
+  --mc-header-bg: rgba(18, 21, 26, 0.86);
+  --mc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --mc-shadow-md: 0 14px 36px -14px rgba(0, 0, 0, 0.5);
+  --mc-shadow-lg: 0 28px 68px -20px rgba(0, 0, 0, 0.7);
+
+  /* Preserved dark tokens for /admin and /legacy */
   --bg-primary: #111318;
   --bg-container: #0c0e12;
   --text-primary: #e2e2e8;
@@ -22,6 +84,7 @@
   --preloader-bg: #07090e;
 }
 
+/* Tailwind v4 theme tokens preserved for /admin and /legacy routes */
 @theme {
   --color-surface-variant: #333539;
   --color-on-primary-container: #006c5c;
@@ -84,14 +147,14 @@
   --spacing-stack-sm: 8px;
   --spacing-stack-md: 16px;
 
-  --font-headline-xl: "Geist", sans-serif;
-  --font-body-md: "Geist", sans-serif;
-  --font-headline-lg-mobile: "Geist", sans-serif;
-  --font-label-md: "Geist", sans-serif;
-  --font-headline-md: "Geist", sans-serif;
-  --font-code-sm: "JetBrains Mono", monospace;
-  --font-body-lg: "Geist", sans-serif;
-  --font-headline-lg: "Geist", sans-serif;
+  --font-headline-xl: 'Geist', sans-serif;
+  --font-body-md: 'Geist', sans-serif;
+  --font-headline-lg-mobile: 'Geist', sans-serif;
+  --font-label-md: 'Geist', sans-serif;
+  --font-headline-md: 'Geist', sans-serif;
+  --font-code-sm: 'JetBrains Mono', monospace;
+  --font-body-lg: 'Geist', sans-serif;
+  --font-headline-lg: 'Geist', sans-serif;
 
   --text-headline-xl: 64px;
   --text-body-md: 16px;
@@ -103,53 +166,200 @@
   --text-headline-lg: 40px;
 }
 
-body {
-  background-color: var(--bg-primary);
-  font-family: 'Geist', sans-serif;
-  color: var(--text-primary);
-  overflow-x: hidden;
-  transition: background-color 0.4s ease, color 0.4s ease;
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Neon Scrollbar */
+body {
+  background-color: var(--mc-bg);
+  font-family: var(--mc-font-sans);
+  color: var(--mc-ink);
+  overflow-x: clip;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+::selection {
+  background-color: var(--mc-accent-soft);
+  color: var(--mc-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mc-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle, clean scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-container);
+  background: var(--mc-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 245, 212, 0.25);
+  background: var(--mc-border-strong);
   border-radius: 9999px;
-  transition: all 0.3s ease;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 245, 212, 0.6);
-  box-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+  background: var(--mc-ink-subtle);
 }
 
+/* ==========================================================================
+   Shared Editorial Primitives
+   ========================================================================== */
+.mc-container {
+  width: 100%;
+  max-width: var(--mc-container);
+  margin-inline: auto;
+  padding-inline: var(--mc-gutter);
+}
+
+.mc-section {
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+  border-top: 1px solid var(--mc-border);
+  scroll-margin-top: 76px;
+}
+
+.mc-section--subtle {
+  background-color: var(--mc-bg-subtle);
+}
+
+.mc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--mc-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mc-accent);
+}
+
+.mc-eyebrow-index {
+  color: var(--mc-ink-subtle);
+}
+
+.mc-section-title {
+  font-family: var(--mc-font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--mc-ink);
+  margin-top: 0.75rem;
+}
+
+.mc-lead {
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--mc-ink-muted);
+}
+
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--mc-font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--mc-radius-sm);
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mc-btn:active {
+  transform: translateY(0);
+}
+
+.mc-btn--primary {
+  background-color: var(--mc-navy);
+  color: var(--mc-on-navy);
+  border-color: var(--mc-navy);
+}
+
+.mc-btn--primary:hover {
+  background-color: var(--mc-navy-hover);
+  border-color: var(--mc-navy-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--mc-shadow-md);
+}
+
+.mc-btn--secondary {
+  background-color: transparent;
+  color: var(--mc-ink);
+  border-color: var(--mc-border-strong);
+}
+
+.mc-btn--secondary:hover {
+  background-color: var(--mc-surface);
+  border-color: var(--mc-ink);
+  transform: translateY(-1px);
+}
+
+.mc-btn--ghost {
+  background-color: transparent;
+  color: var(--mc-ink-muted);
+  padding-inline: 0.5rem;
+}
+
+.mc-btn--ghost:hover {
+  color: var(--mc-accent);
+}
+
+.mc-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.1rem;
+  background: var(--mc-navy);
+  color: var(--mc-on-navy);
+  border-radius: var(--mc-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.mc-skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   Preserved Styles for /admin and /legacy Routes
+   ========================================================================== */
 .glass-card {
   position: relative;
   backdrop-filter: blur(20px);
   overflow: hidden;
-  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html:not(.dark) .glass-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.95) 100%);
   border: 1.5px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-}
-
-html:not(.dark) .glass-card:hover {
-  transform: translateY(-6px) scale(1.015);
-  border-color: rgba(0, 223, 193, 0.65);
-  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-  box-shadow: 0 20px 35px -5px rgba(0, 223, 193, 0.22), 0 0 20px rgba(0, 223, 193, 0.15);
+  box-shadow:
+    0 10px 25px -5px rgba(15, 23, 42, 0.08),
+    0 4px 10px -2px rgba(15, 23, 42, 0.04);
 }
 
 .dark .glass-card {
@@ -158,24 +368,8 @@ html:not(.dark) .glass-card:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-.dark .glass-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  border-color: rgba(0, 245, 212, 0.55);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-  box-shadow: 0 20px 40px rgba(0, 245, 212, 0.16), 0 0 20px rgba(0, 245, 212, 0.08);
-}
-
 .glow-cyan {
   filter: drop-shadow(0 0 20px rgba(0, 245, 212, 0.35));
-}
-
-.animate-pulse-slow {
-  animation: custom-pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes custom-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.01); }
 }
 
 .neural-bg {
@@ -189,52 +383,10 @@ html:not(.dark) .glass-card:hover {
   transition: background-color 0.4s ease, padding 0.3s ease;
 }
 
-/* 3D glare reflection effect */
-.js-tilt-glare {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.js-tilt-glare-inner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background-image: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
-  width: 200%;
-  height: 200%;
-  transform: translate(-50%, -50%) rotate(30deg);
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.1s ease-out;
-  opacity: 0;
-}
-
-/* Custom spin animation when first seen */
-@keyframes spin360 {
-  0% {
-    transform: perspective(1000px) rotateY(0deg) scale(0.85);
-    opacity: 0;
-  }
-  100% {
-    transform: perspective(1000px) rotateY(360deg) scale(1);
-    opacity: 1;
-  }
-}
-
-.spin-reveal-active {
-  animation: spin360 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-  backface-visibility: hidden;
-}
-
-/* Mobile menu animation */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -243,14 +395,13 @@ html:not(.dark) .glass-card:hover {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.25s ease-out forwards;
+  animation: fadeIn 0.22s ease-out forwards;
 }
 
-/* Modal animation */
 @keyframes scaleUp {
   from {
     opacity: 0;
-    transform: scale(0.9) translateY(10px);
+    transform: scale(0.97) translateY(8px);
   }
   to {
     opacity: 1;
@@ -259,5 +410,21 @@ html:not(.dark) .glass-card:hover {
 }
 
 .animate-scale-up {
-  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: scaleUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

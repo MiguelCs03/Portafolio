@@ -1,0 +1,156 @@
+<section id="contact" class="mc-section" aria-labelledby="contact-heading">
+  <div class="mc-container contact-grid">
+    <div class="contact-info" appScrollReveal>
+      <p class="mc-eyebrow">
+        <span class="mc-eyebrow-index">{{ copy.index }}</span>
+        <span>{{ lang.pick(copy.eyebrow) }}</span>
+      </p>
+
+      <h2 id="contact-heading" class="mc-section-title">
+        {{ lang.pick(copy.title) }}
+      </h2>
+
+      <p class="mc-lead contact-intro">
+        {{ lang.pick(copy.intro) }}
+      </p>
+
+      <div class="direct-email-block">
+        <a class="email-display" [href]="'mailto:' + profile.email">
+          {{ profile.email }}
+        </a>
+        <button type="button" class="copy-btn" (click)="copyEmail()">
+          @if (copiedEmail()) {
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>{{ lang.pick(copy.copiedEmail) }}</span>
+          } @else {
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <span>{{ lang.pick(copy.copyEmail) }}</span>
+          }
+        </button>
+      </div>
+
+      <div class="contact-channels">
+        <a
+          class="channel-link"
+          [href]="profile.linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="channel-link"
+          [href]="profile.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="channel-link"
+          [href]="profile.cvPath"
+          download="Miguel-Cesary-CV.pdf"
+          (click)="trackCvDownload()"
+        >
+          <span>{{ lang.pick(copy.downloadCv) }}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="location-note">
+        <span class="location-label">{{ lang.pick(copy.locationLabel) }}</span>
+        <p>{{ profile.location }} · {{ lang.pick(copy.remoteNote) }}</p>
+      </div>
+    </div>
+
+    <!-- Direct Message Form -->
+    <div class="contact-form-panel" appScrollReveal [revealDelay]="80">
+      @if (submitted()) {
+        <div class="sent-state" role="status" aria-live="polite">
+          <div class="sent-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3>{{ lang.pick(copy.sentTitle) }}</h3>
+          <p>{{ lang.pick(copy.sentDescription) }}</p>
+          <button type="button" class="mc-btn mc-btn--secondary" (click)="resetForm()">
+            {{ lang.pick(copy.sendAnother) }}
+          </button>
+        </div>
+      } @else {
+        <form (ngSubmit)="onSubmit()" class="contact-form" novalidate>
+          <h3 class="form-title">{{ lang.pick(copy.formTitle) }}</h3>
+
+          <div class="field">
+            <label for="contact-name">{{ lang.pick(copy.labelName) }}</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              [(ngModel)]="name"
+              [placeholder]="lang.pick(copy.placeholderName)"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="contact-email">{{ lang.pick(copy.labelEmail) }}</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              [(ngModel)]="email"
+              [placeholder]="lang.pick(copy.placeholderEmail)"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="contact-message">{{ lang.pick(copy.labelMessage) }}</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              [(ngModel)]="message"
+              [placeholder]="lang.pick(copy.placeholderMessage)"
+              required
+            ></textarea>
+          </div>
+
+          @if (validationError()) {
+            <p class="form-feedback form-feedback--error" role="alert">
+              {{ validationError() }}
+            </p>
+          }
+
+          @if (submitError()) {
+            <div class="form-feedback form-feedback--error" role="alert">
+              <p>{{ submitError() }}</p>
+              <a [href]="getMailtoLink()" class="fallback-mailto">
+                {{ lang.pick(copy.openMailClient) }} ↗
+              </a>
+            </div>
+          }
+
+          <button
+            type="submit"
+            class="mc-btn mc-btn--primary submit-btn"
+            [disabled]="isSubmitting()"
+          >
+            {{ isSubmitting() ? lang.pick(copy.submittingBtn) : lang.pick(copy.submitBtn) }}
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

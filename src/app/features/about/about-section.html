@@ -1,0 +1,36 @@
+<section id="about" class="mc-section mc-section--subtle" aria-labelledby="about-heading">
+  <div class="mc-container about-grid">
+    <div class="about-narrative" appScrollReveal>
+      <p class="mc-eyebrow">
+        <span class="mc-eyebrow-index">{{ copy.index }}</span>
+        <span>{{ lang.pick(copy.eyebrow) }}</span>
+      </p>
+
+      <h2 id="about-heading" class="mc-section-title">
+        {{ lang.pick(copy.title) }}
+      </h2>
+
+      <div class="about-paragraphs">
+        @for (paragraph of copy.paragraphs; track $index) {
+          <p>{{ lang.pick(paragraph) }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="about-areas" appScrollReveal [revealDelay]="80">
+      <p class="areas-heading">{{ lang.pick(copy.areasHeading) }}</p>
+
+      <ol class="areas-list">
+        @for (area of areas; track area.index) {
+          <li class="area-item">
+            <span class="area-index" aria-hidden="true">{{ area.index }}</span>
+            <div class="area-content">
+              <h3>{{ lang.pick(area.title) }}</h3>
+              <p>{{ lang.pick(area.description) }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

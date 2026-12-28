@@ -1,0 +1,27 @@
+<section id="education" class="mc-section mc-section--subtle" aria-labelledby="education-heading">
+  <div class="mc-container education-layout">
+    <div class="education-intro" appScrollReveal>
+      <p class="mc-eyebrow">
+        <span class="mc-eyebrow-index">{{ copy.index }}</span>
+        <span>{{ lang.pick(copy.eyebrow) }}</span>
+      </p>
+      <h2 id="education-heading" class="mc-section-title">
+        {{ lang.pick(copy.title) }}
+      </h2>
+    </div>
+
+    <div class="education-list">
+      @for (edu of items; track edu.id; let i = $index) {
+        <article class="education-item" appScrollReveal [revealDelay]="i * 60">
+          <div class="edu-top">
+            <span class="edu-period">{{ lang.pick(edu.period) }}</span>
+            <span class="edu-status">{{ lang.pick(edu.status) }}</span>
+          </div>
+          <h3 class="edu-degree">{{ lang.pick(edu.degree) }}</h3>
+          <p class="edu-institution">{{ edu.institution }}</p>
+          <p class="edu-focus">{{ lang.pick(edu.focus) }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

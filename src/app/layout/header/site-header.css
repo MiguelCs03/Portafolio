@@ -1,0 +1,246 @@
+:host {
+  display: block;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+
+.site-header--scrolled {
+  background-color: var(--mc-header-bg);
+  border-bottom-color: var(--mc-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 68px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--mc-ink);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--mc-ink);
+}
+
+.brand-role {
+  font-family: var(--mc-font-mono);
+  font-size: 0.65rem;
+  color: var(--mc-ink-subtle);
+  letter-spacing: 0.02em;
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.45rem 0.68rem;
+  font-size: 0.84rem;
+  font-weight: 450;
+  color: var(--mc-ink-muted);
+  text-decoration: none;
+  border-radius: var(--mc-radius-sm);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--mc-ink);
+  background-color: var(--mc-accent-soft);
+}
+
+.nav-link--active {
+  color: var(--mc-ink);
+  font-weight: 500;
+}
+
+.nav-link--active::after {
+  content: '';
+  position: absolute;
+  left: 0.68rem;
+  right: 0.68rem;
+  bottom: 0.15rem;
+  height: 1.5px;
+  background-color: var(--mc-accent);
+  border-radius: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 0.55rem;
+  border-radius: var(--mc-radius-sm);
+  border: 1px solid var(--mc-border);
+  background-color: var(--mc-surface);
+  color: var(--mc-ink-muted);
+  font-family: var(--mc-font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.control-btn:hover {
+  border-color: var(--mc-border-strong);
+  color: var(--mc-ink);
+}
+
+.control-btn--lang {
+  gap: 0.2rem;
+  padding-inline: 0.6rem;
+}
+
+.lang-active {
+  color: var(--mc-ink);
+  font-weight: 600;
+}
+
+.lang-sep {
+  opacity: 0.4;
+}
+
+.cv-link {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.85rem;
+  border-radius: var(--mc-radius-sm);
+  background-color: var(--mc-navy);
+  color: var(--mc-on-navy);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.cv-link:hover {
+  background-color: var(--mc-navy-hover);
+  transform: translateY(-1px);
+}
+
+.mobile-nav {
+  background-color: var(--mc-bg);
+  border-bottom: 1px solid var(--mc-border);
+  box-shadow: var(--mc-shadow-md);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  padding-block: 0.75rem 1.25rem;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0.25rem;
+  border-bottom: 1px solid var(--mc-border);
+  color: var(--mc-ink-muted);
+  font-size: 0.96rem;
+  text-decoration: none;
+}
+
+.mobile-nav-link--active {
+  color: var(--mc-accent);
+  font-weight: 500;
+}
+
+.mobile-nav-arrow {
+  font-size: 0.85rem;
+  color: var(--mc-ink-subtle);
+}
+
+.mobile-nav-footer {
+  padding-top: 1rem;
+}
+
+.mobile-cv-btn {
+  width: 100%;
+}
+
+@media (min-width: 520px) {
+  .cv-link {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desktop-nav {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-role {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand-link {
+    gap: 0.5rem;
+  }
+
+  .brand-name {
+    font-size: 0.85rem;
+  }
+
+  .header-actions {
+    gap: 0.3rem;
+  }
+
+  .control-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 0.42rem;
+  }
+}

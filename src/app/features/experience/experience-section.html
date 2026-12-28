@@ -1,0 +1,56 @@
+<section id="experience" class="mc-section" aria-labelledby="experience-heading">
+  <div class="mc-container">
+    <div class="section-header" appScrollReveal>
+      <p class="mc-eyebrow">
+        <span class="mc-eyebrow-index">{{ copy.index }}</span>
+        <span>{{ lang.pick(copy.eyebrow) }}</span>
+      </p>
+      <h2 id="experience-heading" class="mc-section-title">
+        {{ lang.pick(copy.title) }}
+      </h2>
+      <p class="mc-lead section-intro">
+        {{ lang.pick(copy.intro) }}
+      </p>
+    </div>
+
+    <div class="timeline">
+      @for (exp of experiences; track exp.id; let i = $index) {
+        <article class="timeline-entry" appScrollReveal [revealDelay]="i * 60">
+          <div class="entry-meta">
+            <div class="period-row">
+              <span class="period-text">{{ lang.pick(exp.period) }}</span>
+              @if (exp.current) {
+                <span class="current-tag">{{ lang.pick(copy.currentBadge) }}</span>
+              }
+            </div>
+            <h3 class="company-name">{{ exp.company }}</h3>
+            <p class="entry-location">{{ exp.location }}</p>
+          </div>
+
+          <div class="entry-body">
+            <p class="role-title">{{ lang.pick(exp.role) }}</p>
+            <p class="entry-summary">{{ lang.pick(exp.summary) }}</p>
+
+            @if (exp.ownershipNote) {
+              <p class="ownership-note">
+                {{ lang.pick(exp.ownershipNote) }}
+              </p>
+            }
+
+            <ul class="highlights-list" [attr.aria-label]="lang.pick(copy.responsibilitiesLabel)">
+              @for (item of exp.highlights; track $index) {
+                <li>{{ lang.pick(item) }}</li>
+              }
+            </ul>
+
+            <p class="tech-line">
+              @for (tech of exp.technologies; track tech; let last = $last) {
+                <span>{{ tech }}</span>@if (!last) {<span class="tech-sep" aria-hidden="true">·</span>}
+              }
+            </p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
