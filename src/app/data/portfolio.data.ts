@@ -502,7 +502,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     links: [
       {
         label: { es: 'Ver referencia pública en Multicenter', en: 'View public reference at Multicenter' },
-        url: 'https://www.multicenter.com/medios-de-pago',
+        url: 'https://www.multicenter.com/multipuntos',
         kind: 'primary',
       },
     ],
