@@ -1,5 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { TrackEventDto } from './dto/track-event.dto';
 import { CreateEventDto, CreateVisitDto, TouchVisitDto } from './dto/visit.dto';
@@ -11,7 +12,12 @@ const regionNamesEs = new Intl.DisplayNames(['es'], { type: 'region' });
 
 @Injectable()
 export class AnalyticsService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(AnalyticsService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   isBot(userAgent?: string, screenWidth?: number | null): boolean {
     if (!userAgent || !userAgent.trim()) return true;
@@ -46,32 +52,113 @@ export class AnalyticsService {
     const countryCode = dto.country_code ?? meta.fallbackCountry ?? null;
     const countryName = this.resolveCountryName(countryCode, dto.country_name);
 
-    const visit = await this.prisma.portfolioVisit.create({
-      data: {
-        id: dto.id,
-        visitorId: dto.visitor_id,
-        sessionId: dto.session_id,
-        path: dto.path ?? '/',
-        referrer: dto.referrer ?? null,
-        referrerHost: dto.referrer_host ?? null,
-        utmSource: dto.utm_source ?? null,
-        utmMedium: dto.utm_medium ?? null,
-        utmCampaign: dto.utm_campaign ?? null,
-        countryCode,
-        countryName,
-        city: dto.city ?? null,
-        deviceType: dto.device_type ?? null,
-        browser: dto.browser ?? null,
-        os: dto.os ?? null,
-        screenWidth: dto.screen_width ?? null,
-        screenHeight: dto.screen_height ?? null,
-        language: dto.language ?? null,
-        timezone: dto.timezone ?? null,
-        durationSeconds: 0,
-        scrollDepth: 0,
-      },
-    });
+    const data = {
+      id: dto.id,
+      visitorId: dto.visitor_id,
+      sessionId: dto.session_id,
+      path: dto.path ?? '/',
+      referrer: dto.referrer ?? null,
+      referrerHost: dto.referrer_host ?? null,
+      utmSource: dto.utm_source ?? null,
+      utmMedium: dto.utm_medium ?? null,
+      utmCampaign: dto.utm_campaign ?? null,
+      countryCode,
+      countryName,
+      city: dto.city ?? null,
+      deviceType: dto.device_type ?? null,
+      browser: dto.browser ?? null,
+      os: dto.os ?? null,
+      screenWidth: dto.screen_width ?? null,
+      screenHeight: dto.screen_height ?? null,
+      language: dto.language ?? null,
+      timezone: dto.timezone ?? null,
+      durationSeconds: 0,
+      scrollDepth: 0,
+    };
+
+    // El cliente reintenta la visita con el mismo id (p. ej. si Render estaba
+    // dormido). Si ya existía, se actualizan solo los datos que llegaron después
+    // (geolocalización) y se responde sin error de clave duplicada ni doble correo.
+    if (dto.id) {
+      try {
+        const existing = await this.prisma.portfolioVisit.findUnique({
+          where: { id: dto.id },
+          select: { id: true },
+        });
+        const visit = await this.prisma.portfolioVisit.upsert({
+          where: { id: dto.id },
+          create: data,
+          update: {
+            countryCode: data.countryCode ?? undefined,
+            countryName: data.countryName ?? undefined,
+            city: data.city ?? undefined,
+          },
+        });
+        if (!existing) {
+          this.dispatchVisitNotification(visit);
+        }
+        return { id: visit.id };
+      } catch (error) {
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+          return { id: dto.id };
+        }
+        throw error;
+      }
+    }
+
+    const visit = await this.prisma.portfolioVisit.create({ data });
+    this.dispatchVisitNotification(visit);
     return { id: visit.id };
+  }
+
+  private dispatchVisitNotification(visit: {
+    id: string;
+    visitorId: string;
+    path: string | null;
+    referrer: string | null;
+    referrerHost: string | null;
+    utmSource: string | null;
+    utmMedium: string | null;
+    utmCampaign: string | null;
+    countryCode: string | null;
+    countryName: string | null;
+    city: string | null;
+    deviceType: string | null;
+    browser: string | null;
+    os: string | null;
+    screenWidth: number | null;
+    screenHeight: number | null;
+    language: string | null;
+    timezone: string | null;
+    createdAt: Date;
+  }): void {
+    void this.notificationsService
+      .notifyVisit({
+        id: visit.id,
+        visitorId: visit.visitorId,
+        path: visit.path,
+        referrer: visit.referrer,
+        referrerHost: visit.referrerHost,
+        utmSource: visit.utmSource,
+        utmMedium: visit.utmMedium,
+        utmCampaign: visit.utmCampaign,
+        countryCode: visit.countryCode,
+        countryName: visit.countryName,
+        city: visit.city,
+        deviceType: visit.deviceType,
+        browser: visit.browser,
+        os: visit.os,
+        screenWidth: visit.screenWidth,
+        screenHeight: visit.screenHeight,
+        language: visit.language,
+        timezone: visit.timezone,
+        createdAt: visit.createdAt,
+      })
+      .catch((error: unknown) => {
+        this.logger.warn(
+          `No se pudo enviar la alerta de visita: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      });
   }
 
   async touchVisit(id: string, dto: TouchVisitDto) {

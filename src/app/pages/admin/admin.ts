@@ -2,7 +2,13 @@ import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { isApiConfigured } from '../../core/api';
-import { AdminService, DashboardData, EventRow, VisitRow } from './admin.service';
+import {
+  AdminService,
+  DashboardData,
+  EventRow,
+  NotificationStatus,
+  VisitRow,
+} from './admin.service';
 
 const DAY_MS = 86_400_000;
 
@@ -73,6 +79,8 @@ export class Admin implements OnInit, OnDestroy {
   );
   readonly actionBusy = signal(false);
   readonly actionNotice = signal('');
+  readonly notificationStatus = signal<NotificationStatus | null>(null);
+  readonly testEmailBusy = signal(false);
 
   email = '';
   password = '';
@@ -150,8 +158,12 @@ export class Admin implements OnInit, OnDestroy {
     try {
       const days = this.days();
       // Cargamos el doble del rango para poder comparar con el periodo anterior.
-      const result = await this.admin.load(days * 2);
+      const [result, notificationStatus] = await Promise.all([
+        this.admin.load(days * 2),
+        this.admin.getNotificationStatus(),
+      ]);
       this.data.set(result);
+      if (notificationStatus) this.notificationStatus.set(notificationStatus);
       this.updatedAt.set(new Date());
     } catch (error) {
       this.error.set(this.describeError(error));
@@ -216,6 +228,22 @@ export class Admin implements OnInit, OnDestroy {
       this.error.set(this.describeError(error));
     } finally {
       this.actionBusy.set(false);
+    }
+  }
+
+  async sendTestEmail(): Promise<void> {
+    this.testEmailBusy.set(true);
+    this.actionNotice.set('');
+    this.error.set('');
+    try {
+      const res = await this.admin.sendTestNotification();
+      this.actionNotice.set(
+        `Correo de prueba enviado a ${res.recipient ?? 'tu correo'} vía ${res.provider ?? 'email'}. Revisa tu bandeja (y spam por si acaso).`,
+      );
+    } catch (error) {
+      this.error.set(this.describeError(error));
+    } finally {
+      this.testEmailBusy.set(false);
     }
   }
 

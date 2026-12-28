@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -13,13 +14,17 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../auth/auth.guard';
+import { NotificationsService } from '../notifications/notifications.service';
 import { AnalyticsService } from './analytics.service';
 import { TrackEventDto } from './dto/track-event.dto';
 import { CreateEventDto, CreateVisitDto, TouchVisitDto } from './dto/visit.dto';
 
 @Controller('analytics')
 export class AnalyticsController {
-  constructor(private readonly analyticsService: AnalyticsService) {}
+  constructor(
+    private readonly analyticsService: AnalyticsService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   @Post('visits')
   createVisit(
@@ -89,6 +94,26 @@ export class AnalyticsController {
       userAgent,
       country: vercelCountry || cfCountry,
     });
+  }
+
+  @UseGuards(AuthGuard)
+  @Get('notifications/status')
+  getNotificationStatus() {
+    return this.notificationsService.getStatus();
+  }
+
+  @UseGuards(AuthGuard)
+  @Post('notifications/test')
+  async sendTestNotification() {
+    try {
+      return await this.notificationsService.sendTestEmail();
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo enviar el correo de prueba.';
+      throw new BadRequestException(message);
+    }
   }
 
   @UseGuards(AuthGuard)

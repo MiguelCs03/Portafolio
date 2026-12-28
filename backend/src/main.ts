@@ -29,6 +29,8 @@ async function bootstrap() {
       return callback(null, false);
     },
     credentials: true,
+    // Evita un preflight OPTIONS antes de cada evento de analítica.
+    maxAge: 7200,
   });
 
   app.useGlobalPipes(

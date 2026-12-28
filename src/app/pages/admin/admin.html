@@ -222,6 +222,39 @@ export const environment = &#123;
 
           <button
             type="button"
+            (click)="sendTestEmail()"
+            [disabled]="testEmailBusy() || actionBusy()"
+            class="px-3 py-1.5 rounded-xl border transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+            [class.border-primary/40]="notificationStatus()?.enabled"
+            [class.bg-primary/10]="notificationStatus()?.enabled"
+            [class.text-primary]="notificationStatus()?.enabled"
+            [class.border-white/10]="!notificationStatus()?.enabled"
+            [title]="
+              notificationStatus()?.enabled
+                ? 'Alertas activas hacia ' +
+                  notificationStatus()?.recipient +
+                  ' (' +
+                  notificationStatus()?.provider +
+                  ', cooldown ' +
+                  notificationStatus()?.cooldownMinutes +
+                  ' min). Clic para enviar un correo de prueba.'
+                : 'Envía un correo de prueba (configura RESEND_API_KEY o GMAIL_USER/GMAIL_APP_PASSWORD + NOTIFY_EMAIL en Render)'
+            "
+          >
+            <span class="material-symbols-outlined text-sm">{{
+              notificationStatus()?.enabled ? 'notifications_active' : 'mail'
+            }}</span>
+            {{
+              testEmailBusy()
+                ? 'Enviando...'
+                : notificationStatus()?.enabled
+                  ? 'Probar alerta'
+                  : 'Alertas email'
+            }}
+          </button>
+
+          <button
+            type="button"
             (click)="cleanupBots()"
             [disabled]="actionBusy()"
             class="px-3 py-1.5 rounded-xl border border-white/10 hover:border-amber-400/50 hover:text-amber-300 transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1.5"

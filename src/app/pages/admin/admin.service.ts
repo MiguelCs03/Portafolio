@@ -46,6 +46,22 @@ export interface DashboardData {
   events: EventRow[];
 }
 
+export interface NotificationStatus {
+  enabled: boolean;
+  configured: boolean;
+  provider: 'resend' | 'smtp' | 'none';
+  recipient: string | null;
+  cooldownMinutes: number;
+  maxPerHour: number;
+}
+
+export interface TestNotificationResult {
+  sent: boolean;
+  provider?: 'resend' | 'smtp' | 'none';
+  recipient?: string;
+  messageId?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AdminService {
   async load(days: number): Promise<DashboardData> {
@@ -138,6 +154,44 @@ export class AdminService {
     });
     if (!response.ok) throw new Error('No se pudo reiniciar la analítica.');
     return (await response.json()) as { deletedVisits: number; deletedEvents: number };
+  }
+
+  async getNotificationStatus(): Promise<NotificationStatus | null> {
+    if (!isApiConfigured()) return null;
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return null;
+
+    try {
+      const response = await fetch(`${getApiUrl()}/analytics/notifications/status`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) return null;
+      return (await response.json()) as NotificationStatus;
+    } catch {
+      return null;
+    }
+  }
+
+  async sendTestNotification(): Promise<TestNotificationResult> {
+    if (!isApiConfigured()) throw new Error('El backend no está configurado.');
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) throw new Error('Sesión no iniciada.');
+
+    const response = await fetch(`${getApiUrl()}/analytics/notifications/test`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    const body = (await response.json().catch(() => null)) as
+      | (TestNotificationResult & { message?: string | string[] })
+      | null;
+
+    if (!response.ok) {
+      const message = Array.isArray(body?.message) ? body.message[0] : body?.message;
+      throw new Error(message || 'No se pudo enviar el correo de prueba.');
+    }
+
+    return body as TestNotificationResult;
   }
 
   private isTokenExpired(token: string): boolean {

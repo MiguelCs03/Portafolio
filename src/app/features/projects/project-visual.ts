@@ -22,43 +22,34 @@ import { ProjectVisualKind } from '../../models/portfolio.models';
               <line x1="420" y1="0" x2="420" y2="340" />
             </g>
 
-            <!-- Connectors -->
-            <path d="M168 98 H212" class="v-edge" />
-            <path d="M168 232 H212" class="v-edge" />
-            <path d="M348 135 H396" class="v-edge-accent" />
-            <path d="M348 210 H396" class="v-edge" />
-            <path d="M280 148 V178" class="v-edge-accent" stroke-dasharray="3 3" />
-
-            <!-- Left: Channels -->
-            <rect x="34" y="64" width="134" height="68" rx="8" class="v-box" />
-            <text x="50" y="91" class="v-kicker">E-COMMERCE</text>
-            <text x="50" y="112" class="v-label">VTEX · QR + Multicard</text>
-
-            <rect x="34" y="198" width="134" height="68" rx="8" class="v-box" />
-            <text x="50" y="225" class="v-kicker">ADMIN PORTAL</text>
-            <text x="50" y="246" class="v-label">Angular · PrimeNG</text>
-
-            <!-- Center: Core Microservices -->
-            <rect x="212" y="76" width="136" height="72" rx="8" class="v-box-accent" />
-            <text x="228" y="103" class="v-kicker-accent">CORE SERVICE</text>
-            <text x="228" y="124" class="v-label">NestJS · Loyalty API</text>
-
-            <rect x="212" y="178" width="136" height="72" rx="8" class="v-box" />
-            <text x="228" y="205" class="v-kicker">TRANSACTION ENGINE</text>
-            <text x="228" y="226" class="v-label">Proration &amp; Rules</text>
-
-            <!-- Right: Data & Cloud -->
-            <rect x="396" y="96" width="130" height="70" rx="8" class="v-box" />
-            <text x="412" y="123" class="v-kicker">PERSISTENCE</text>
-            <text x="412" y="144" class="v-label">PostgreSQL · ORM</text>
-
-            <rect x="396" y="182" width="130" height="70" rx="8" class="v-box" />
-            <text x="412" y="209" class="v-kicker">CLOUD &amp; OPS</text>
-            <text x="412" y="230" class="v-label">AWS · CloudWatch</text>
-
-            <!-- Top badge -->
-            <text x="34" y="34" class="v-meta">MULTIPUNTOS · ARCHITECTURAL OVERVIEW</text>
-            <text x="526" y="34" text-anchor="end" class="v-meta-accent">~70K USERS</text>
+            <defs><linearGradient id="loyalty-glow" x1="70" y1="48" x2="470" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="var(--mc-accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--mc-accent)" stop-opacity="0"/></linearGradient></defs>
+            <rect x="24" y="22" width="512" height="296" rx="18" fill="url(#loyalty-glow)" />
+            <text x="42" y="48" class="v-meta">PROGRAMA DE FIDELIZACIÓN</text>
+            <text x="518" y="48" text-anchor="end" class="v-meta-accent">MULTICENTER</text>
+            <!-- Loyalty card and points balance -->
+            <rect x="40" y="76" width="218" height="224" rx="16" class="v-box-accent" />
+            <text x="60" y="106" class="v-kicker-accent">TU TARJETA</text>
+            <rect x="60" y="120" width="178" height="94" rx="12" class="v-box" />
+            <circle cx="86" cy="151" r="12" class="v-node-accent" />
+            <text x="108" y="154" class="v-kicker">SALDO DISPONIBLE</text>
+            <text x="78" y="194" class="v-label" style="font-size:25px;font-weight:650">2.480 pts</text>
+            <rect x="60" y="230" width="80" height="42" rx="8" class="v-box-accent" />
+            <text x="74" y="256" class="v-kicker-accent">ACUMULAR</text>
+            <rect x="150" y="230" width="88" height="42" rx="8" class="v-box" />
+            <text x="164" y="256" class="v-kicker">CANJEAR</text>
+            <!-- Purchase to rewards journey -->
+            <path d="M270 164 H300 M354 164 H384" class="v-edge-accent" />
+            <circle cx="312" cy="164" r="24" class="v-box-accent" />
+            <text x="312" y="169" text-anchor="middle" class="v-kicker-accent">+</text>
+            <rect x="384" y="88" width="136" height="68" rx="10" class="v-box" />
+            <text x="400" y="116" class="v-kicker">COMPRA</text>
+            <text x="400" y="139" class="v-label">QR · Multicard</text>
+            <path d="M452 156 V190" class="v-edge-accent" />
+            <rect x="384" y="190" width="136" height="76" rx="10" class="v-box-accent" />
+            <text x="400" y="219" class="v-kicker-accent">BENEFICIO</text>
+            <text x="400" y="243" class="v-label">Puntos + premios</text>
+            <text x="274" y="224" text-anchor="middle" class="v-meta">ACUMULA</text>
+            <text x="274" y="239" text-anchor="middle" class="v-meta">Y CANJEA</text>
           </svg>
         }
 
@@ -89,13 +80,10 @@ import { ProjectVisualKind } from '../../models/portfolio.models';
                 </div>
 
                 <div class="screen-card">
-                  <span class="screen-card-label">CREDENCIAL DIGITAL</span>
-                  <div class="screen-qr" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span>
-                  </div>
-                  <span class="screen-card-foot">iOS · Android · REST API</span>
+                  <span class="screen-card-label">BENEFICIO PARA TI</span>
+                  <div class="circle-offer-art" aria-hidden="true"><span class="offer-sun"></span><span class="offer-ring"></span><span class="offer-star">✦</span></div>
+                  <strong class="offer-title">Vive el momento</strong>
+                  <span class="screen-card-foot">Experiencias · Miembros</span>
                 </div>
 
                 <div class="screen-footer-bars">
@@ -111,16 +99,11 @@ import { ProjectVisualKind } from '../../models/portfolio.models';
         @case ('pose-ai') {
           <svg viewBox="0 0 560 340" fill="none" class="visual-svg" role="img" aria-label="Ilustración conceptual de análisis de postura Coach Virtual">
             <rect width="560" height="340" class="v-canvas" />
-            <!-- Browser Chrome -->
-            <rect x="28" y="24" width="504" height="292" rx="10" class="v-box" />
-            <line x1="28" y1="54" x2="532" y2="54" class="v-grid" />
-            <circle cx="46" cy="39" r="3.5" class="v-dot-muted" />
-            <circle cx="58" cy="39" r="3.5" class="v-dot-muted" />
-            <circle cx="70" cy="39" r="3.5" class="v-dot-muted" />
-            <text x="92" y="43" class="v-meta">coachvirtualfis.netlify.app · MediaPipe / MoveNet</text>
-
-            <!-- Viewport frame -->
-            <rect x="48" y="72" width="278" height="224" rx="8" class="v-inner-panel" />
+            <rect x="28" y="24" width="504" height="292" rx="16" class="v-box" />
+            <text x="50" y="54" class="v-kicker-accent">COACH VIRTUAL</text>
+            <text x="510" y="54" text-anchor="end" class="v-meta">ENTRENAMIENTO GUIADO</text>
+            <rect x="48" y="72" width="278" height="224" rx="12" class="v-inner-panel" />
+            <path d="M76 262 H298" class="v-edge" />
             <!-- Minimalist geometric pose skeleton -->
             <circle cx="187" cy="112" r="14" class="v-edge-accent" />
             <line x1="187" y1="126" x2="187" y2="188" class="v-edge-accent" />
@@ -140,69 +123,67 @@ import { ProjectVisualKind } from '../../models/portfolio.models';
             <!-- Angle arc -->
             <path d="M168 228 A 20 20 0 0 1 154 256" class="v-edge" stroke-dasharray="2 2" />
 
-            <!-- Telemetry side column -->
-            <rect x="344" y="72" width="168" height="66" rx="6" class="v-inner-panel" />
-            <text x="358" y="96" class="v-kicker-accent">POSTURE ANALYSIS</text>
-            <text x="358" y="118" class="v-label">Keypoint Tracking</text>
-
-            <rect x="344" y="150" width="168" height="66" rx="6" class="v-inner-panel" />
-            <text x="358" y="174" class="v-kicker">BIOMECHANICS</text>
-            <text x="358" y="196" class="v-label">Joint Angle Feedback</text>
-
-            <rect x="344" y="228" width="168" height="68" rx="6" class="v-inner-panel" />
-            <text x="358" y="252" class="v-kicker">STACK</text>
-            <text x="358" y="274" class="v-label">React · FastAPI · PG</text>
+            <rect x="344" y="72" width="168" height="92" rx="10" class="v-inner-panel" />
+            <text x="360" y="98" class="v-kicker-accent">SESIÓN ACTUAL</text>
+            <text x="360" y="124" class="v-label">Sentadilla</text>
+            <text x="360" y="146" class="v-meta">Serie 2 · Repetición 8</text>
+            <rect x="344" y="176" width="168" height="120" rx="10" class="v-box-accent" />
+            <text x="360" y="203" class="v-kicker-accent">TÉCNICA</text>
+            <text x="360" y="229" class="v-label">Buena postura</text>
+            <rect x="360" y="247" width="128" height="7" rx="3.5" class="v-grid" />
+            <rect x="360" y="247" width="100" height="7" rx="3.5" fill="var(--mc-accent)" />
+            <text x="360" y="278" class="v-meta">Movimiento detectado</text>
           </svg>
         }
 
         @case ('enterprise-ops') {
           <svg viewBox="0 0 560 220" fill="none" class="visual-svg visual-svg--compact" role="img" aria-label="Esquema conceptual Sistema MIP">
             <rect width="560" height="220" class="v-canvas" />
-            <rect x="32" y="42" width="144" height="136" rx="8" class="v-box" />
-            <text x="48" y="74" class="v-kicker">WEB APP</text>
-            <text x="48" y="98" class="v-label">Vue.js Modules</text>
-            <text x="48" y="122" class="v-meta">Operations &amp; Reports</text>
-
-            <path d="M176 110 H208" class="v-edge-accent" />
-
-            <rect x="208" y="42" width="144" height="136" rx="8" class="v-box-accent" />
-            <text x="224" y="74" class="v-kicker-accent">CORE BACKEND</text>
-            <text x="224" y="98" class="v-label">PHP · Laravel</text>
-            <text x="224" y="122" class="v-meta">Incremental Migration</text>
-
-            <path d="M352 110 H384" class="v-edge-accent" />
-
-            <rect x="384" y="42" width="144" height="136" rx="8" class="v-box" />
-            <text x="400" y="74" class="v-kicker">DATA LAYER</text>
-            <text x="400" y="98" class="v-label">Optimized SQL</text>
-            <text x="400" y="122" class="v-meta">Indexed Views &amp; Audits</text>
+            <text x="30" y="30" class="v-kicker-accent">CONTROL INTEGRADO DE PLAGAS</text>
+            <text x="530" y="30" text-anchor="end" class="v-meta">SISTEMA MIP</text>
+            <rect x="28" y="46" width="504" height="150" rx="12" class="v-box" />
+            <!-- Site plan with inspection markers -->
+            <rect x="48" y="64" width="206" height="112" rx="8" class="v-inner-panel" />
+            <path d="M150 64 V176 M48 120 H254 M206 64 V120 H254 M98 120 V176" class="v-edge" />
+            <circle cx="82" cy="91" r="9" class="v-node-accent" /><text x="82" y="94" text-anchor="middle" fill="var(--mc-bg)" style="font:700 8px var(--mc-font-sans)">1</text>
+            <circle cx="181" cy="146" r="9" class="v-node-accent" /><text x="181" y="149" text-anchor="middle" fill="var(--mc-bg)" style="font:700 8px var(--mc-font-sans)">2</text>
+            <text x="274" y="78" class="v-kicker-accent">VISITA TÉCNICA</text>
+            <text x="274" y="103" class="v-label">Inspección del sitio</text>
+            <text x="274" y="124" class="v-meta">Hallazgos · Tratamiento · Seguimiento</text>
+            <rect x="274" y="141" width="112" height="30" rx="7" class="v-box-accent" />
+            <text x="288" y="160" class="v-kicker-accent">REPORTE</text>
+            <rect x="396" y="141" width="112" height="30" rx="7" class="v-box" />
+            <text x="410" y="160" class="v-kicker">HISTORIAL</text>
           </svg>
         }
 
         @case ('polyglot-mesh') {
           <svg viewBox="0 0 560 220" fill="none" class="visual-svg visual-svg--compact" role="img" aria-label="Diagrama conceptual microservicios inmobiliarios">
             <rect width="560" height="220" class="v-canvas" />
-            <!-- Clients -->
-            <rect x="28" y="48" width="118" height="52" rx="7" class="v-box" />
-            <text x="42" y="79" class="v-label">Angular Web</text>
-            <rect x="28" y="118" width="118" height="52" rx="7" class="v-box" />
-            <text x="42" y="149" class="v-label">React Native</text>
-
-            <!-- GraphQL Gateway -->
-            <path d="M146 74 H188 M146 144 H188" class="v-edge" />
-            <rect x="188" y="64" width="114" height="90" rx="8" class="v-box-accent" />
-            <text x="202" y="96" class="v-kicker-accent">API LAYER</text>
-            <text x="202" y="120" class="v-label">GraphQL</text>
-            <text x="202" y="139" class="v-meta">Dockerized</text>
-
-            <!-- Services -->
-            <path d="M302 88 H348 M302 109 H348 M302 132 H348" class="v-edge-accent" />
-            <rect x="348" y="34" width="184" height="42" rx="7" class="v-box" />
-            <text x="364" y="60" class="v-label">NestJS · Core Domain</text>
-            <rect x="348" y="88" width="184" height="42" rx="7" class="v-box" />
-            <text x="364" y="114" class="v-label">Go · High-Speed Service</text>
-            <rect x="348" y="142" width="184" height="42" rx="7" class="v-box" />
-            <text x="364" y="168" class="v-label">Django · Listings &amp; PG</text>
+            <text x="28" y="28" class="v-kicker-accent">ENCUENTRA TU PRÓXIMO ESPACIO</text>
+            <text x="532" y="28" text-anchor="end" class="v-meta">PLATAFORMA INMOBILIARIA</text>
+            <!-- Property listing cards -->
+            <rect x="28" y="44" width="158" height="154" rx="10" class="v-box" />
+            <rect x="40" y="56" width="134" height="72" rx="7" class="v-inner-panel" />
+            <path d="M50 111 L79 82 L100 101 L117 86 L164 119 H50Z" fill="var(--mc-accent)" fill-opacity=".16" />
+            <path d="M54 109 L80 85 L99 103 L117 88 L160 116" class="v-edge-accent" />
+            <circle cx="145" cy="72" r="7" fill="var(--mc-accent)" fill-opacity=".7" />
+            <text x="42" y="148" class="v-kicker-accent">EN VENTA</text>
+            <text x="42" y="171" class="v-label">Casa · 3 dormitorios</text>
+            <text x="42" y="188" class="v-meta">Santa Cruz de la Sierra</text>
+            <rect x="202" y="44" width="158" height="154" rx="10" class="v-box" />
+            <rect x="214" y="56" width="134" height="72" rx="7" class="v-inner-panel" />
+            <path d="M230 110 V85 L247 72 L264 85 V110 M272 110 V80 L291 67 L328 91 V110" class="v-edge-accent" />
+            <rect x="240" y="94" width="10" height="16" class="v-box" /><rect x="296" y="92" width="11" height="13" class="v-box" />
+            <text x="216" y="148" class="v-kicker-accent">EN ALQUILER</text>
+            <text x="216" y="171" class="v-label">Departamento · 2 dorm.</text>
+            <text x="216" y="188" class="v-meta">Publicación verificada</text>
+            <rect x="376" y="44" width="156" height="154" rx="10" class="v-box-accent" />
+            <circle cx="454" cy="91" r="27" class="v-inner-panel" />
+            <path d="M440 94 L451 105 L470 79" class="v-edge-accent" />
+            <text x="392" y="142" class="v-kicker-accent">BÚSQUEDA SIMPLE</text>
+            <text x="392" y="165" class="v-label">Explora · Compara</text>
+            <text x="392" y="184" class="v-label">· Conecta</text>
           </svg>
         }
       }
@@ -381,6 +362,43 @@ import { ProjectVisualKind } from '../../models/portfolio.models';
       font-family: var(--mc-font-mono);
       font-size: 7px;
       color: var(--mc-ink-muted);
+    }
+    .circle-offer-art {
+      position: relative;
+      width: 76px;
+      height: 64px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(145deg, var(--mc-accent-soft), var(--mc-bg));
+      display: grid;
+      place-items: center;
+    }
+    .offer-sun {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      background: var(--mc-accent);
+      opacity: 0.82;
+    }
+    .offer-ring {
+      position: absolute;
+      width: 57px;
+      height: 57px;
+      border: 1px solid var(--mc-accent);
+      border-radius: 50%;
+      opacity: 0.55;
+    }
+    .offer-star {
+      position: absolute;
+      right: 12px;
+      top: 8px;
+      color: var(--mc-accent);
+      font-size: 12px;
+    }
+    .offer-title {
+      color: var(--mc-ink);
+      font-size: 8px;
+      font-weight: 650;
     }
     .screen-footer-bars {
       display: flex;
