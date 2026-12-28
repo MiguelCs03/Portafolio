@@ -482,16 +482,20 @@ export class Admin implements OnInit, OnDestroy {
   readonly sections = computed(() => {
     const labels: Record<string, string> = {
       hero: 'Inicio / Hero',
+      about: 'Sobre mí',
       tech: 'Tech Stack',
+      technologies: 'Tecnologías',
+      'ai-workflow': 'IA & Flujo',
       experience: 'Experiencia',
       projects: 'Proyectos',
+      education: 'Formación',
       contact: 'Contacto',
     };
     const events = this.currentEvents().filter((event) => event.event_type === 'section_view');
     return toRanking(
       countBy(events, (event) => labels[event.event_name ?? ''] ?? event.event_name),
       events.length,
-      6,
+      8,
     );
   });
 

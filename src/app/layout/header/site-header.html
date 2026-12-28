@@ -1,0 +1,132 @@
+<a class="mc-skip-link" href="#main-content">
+  {{ lang.pick(copy.skipToContent) }}
+</a>
+
+<header class="site-header" [class.site-header--scrolled]="isScrolled()">
+  <div class="mc-container header-inner">
+    <a class="brand-link" href="#hero" (click)="closeMobileMenu()" aria-label="Miguel Cesary — Inicio">
+      <app-brand-mark [size]="32" />
+      <span class="brand-text">
+        <span class="brand-name">{{ profile.brandName }}</span>
+        <span class="brand-role">Full Stack · Backend</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      @for (item of navItems; track item.id) {
+        <a
+          class="nav-link"
+          [href]="'#' + item.id"
+          [class.nav-link--active]="activeSection() === item.id"
+          [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+        >
+          {{ lang.pick(item.label) }}
+        </a>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="control-btn control-btn--lang"
+        (click)="toggleLanguage()"
+        [attr.aria-label]="lang.pick(copy.header.switchLang)"
+        [title]="lang.pick(copy.header.switchLang)"
+      >
+        <span [class.lang-active]="lang.currentLang() === 'es'">ES</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span [class.lang-active]="lang.currentLang() === 'en'">EN</span>
+      </button>
+
+      <button
+        type="button"
+        class="control-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="
+          themeService.theme() === 'dark'
+            ? lang.pick(copy.header.switchToLight)
+            : lang.pick(copy.header.switchToDark)
+        "
+        [title]="
+          themeService.theme() === 'dark'
+            ? lang.pick(copy.header.switchToLight)
+            : lang.pick(copy.header.switchToDark)
+        "
+      >
+        @if (themeService.theme() === 'dark') {
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        } @else {
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        }
+      </button>
+
+      <a
+        class="cv-link"
+        [href]="profile.cvPath"
+        download="Miguel-Cesary-CV.pdf"
+        (click)="trackCvDownload()"
+      >
+        <span>{{ lang.pick(copy.header.cvShort) }}</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="control-btn menu-toggle"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        aria-controls="mobile-navigation"
+        [attr.aria-label]="
+          isMobileMenuOpen() ? lang.pick(copy.header.closeMenu) : lang.pick(copy.header.openMenu)
+        "
+      >
+        @if (isMobileMenuOpen()) {
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        } @else {
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (isMobileMenuOpen()) {
+    <nav id="mobile-navigation" class="mobile-nav animate-fade-in" aria-label="Navegación móvil">
+      <div class="mc-container mobile-nav-inner">
+        @for (item of navItems; track item.id) {
+          <a
+            class="mobile-nav-link"
+            [href]="'#' + item.id"
+            [class.mobile-nav-link--active]="activeSection() === item.id"
+            (click)="closeMobileMenu()"
+          >
+            <span>{{ lang.pick(item.label) }}</span>
+            <span class="mobile-nav-arrow" aria-hidden="true">↗</span>
+          </a>
+        }
+        <div class="mobile-nav-footer">
+          <a
+            class="mc-btn mc-btn--primary mobile-cv-btn"
+            [href]="profile.cvPath"
+            download="Miguel-Cesary-CV.pdf"
+            (click)="trackCvDownload(); closeMobileMenu()"
+          >
+            {{ lang.pick(copy.header.downloadCv) }}
+          </a>
+        </div>
+      </div>
+    </nav>
+  }
+</header>

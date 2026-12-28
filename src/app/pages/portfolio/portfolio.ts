@@ -1,52 +1,55 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { NeuralBg } from '../../components/neural-bg/neural-bg';
-import { Header } from '../../components/header/header';
-import { LaptopScroll } from '../../components/laptop-scroll/laptop-scroll';
-import { Terminal } from '../../components/terminal/terminal';
-import { TechStack } from '../../components/tech-stack/tech-stack';
-import { Experience } from '../../components/experience/experience';
-import { Projects } from '../../components/projects/projects';
-import { Contact } from '../../components/contact/contact';
-import { Footer } from '../../components/footer/footer';
+﻿import { ChangeDetectionStrategy, Component, OnInit, effect, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { AboutSection } from '../../features/about/about-section';
+import { ContactSection } from '../../features/contact/contact-section';
+import { EducationSection } from '../../features/education/education-section';
+import { ExperienceSection } from '../../features/experience/experience-section';
+import { HeroSection } from '../../features/home/hero-section';
+import { ProjectsSection } from '../../features/projects/projects-section';
+import { TechnologiesSection } from '../../features/technologies/technologies-section';
+import { SiteFooter } from '../../layout/footer/site-footer';
+import { SiteHeader } from '../../layout/header/site-header';
 import { AnalyticsService } from '../../services/analytics';
+import { LanguageService } from '../../services/language';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-portfolio',
-  imports: [NeuralBg, Header, LaptopScroll, Terminal, TechStack, Experience, Projects, Contact, Footer],
+  standalone: true,
+  imports: [
+    SiteHeader,
+    HeroSection,
+    AboutSection,
+    ExperienceSection,
+    ProjectsSection,
+    TechnologiesSection,
+    EducationSection,
+    ContactSection,
+    SiteFooter,
+  ],
   templateUrl: './portfolio.html',
   styleUrl: './portfolio.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Portfolio implements OnInit {
-  isLoading = true;
-  showPreloader = true;
-  progress = 0;
+  private readonly analytics = inject(AnalyticsService);
+  private readonly themeService = inject(ThemeService);
+  private readonly lang = inject(LanguageService);
+  private readonly title = inject(Title);
 
-  constructor(
-    private cdr: ChangeDetectorRef,
-    private analytics: AnalyticsService,
-  ) {}
-
-  ngOnInit() {
-    this.analytics.init();
-    if (sessionStorage.getItem('portfolio:seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.skipPreloader();
-      return;
-    }
-    sessionStorage.setItem('portfolio:seen', '1');
-    this.progress = 100;
-    setTimeout(() => {
-      this.isLoading = false;
-      this.cdr.detectChanges();
-    }, 120);
-    setTimeout(() => {
-      this.showPreloader = false;
-      this.cdr.detectChanges();
-    }, 420);
+  constructor() {
+    effect(() => {
+      const current = this.lang.currentLang();
+      this.title.setTitle(
+        current === 'es'
+          ? 'Miguel Cesary | Full Stack Developer — Backend, Microservicios & Cloud'
+          : 'Miguel Cesary | Full Stack Developer — Backend, Microservices & Cloud',
+      );
+    });
   }
 
-  skipPreloader(): void {
-    this.progress = 100;
-    this.isLoading = false;
-    this.showPreloader = false;
+  ngOnInit(): void {
+    this.themeService.applyCurrentTheme();
+    this.analytics.init();
   }
 }

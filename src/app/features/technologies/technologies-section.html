@@ -1,0 +1,65 @@
+<section id="technologies" class="mc-section" aria-labelledby="technologies-heading">
+  <div class="mc-container">
+    <div class="tech-header" appScrollReveal>
+      <div class="tech-heading-col">
+        <p class="mc-eyebrow">
+          <span class="mc-eyebrow-index">{{ copy.index }}</span>
+          <span>{{ lang.pick(copy.eyebrow) }}</span>
+        </p>
+        <h2 id="technologies-heading" class="mc-section-title">
+          {{ lang.pick(copy.title) }}
+        </h2>
+        <p class="mc-lead tech-intro">
+          {{ lang.pick(copy.intro) }}
+        </p>
+      </div>
+
+      <div class="tier-legend" aria-label="Leyenda de experiencia tecnológica">
+        <span class="legend-item">
+          <span class="tier-dot tier-dot--production" aria-hidden="true"></span>
+          <span>{{ lang.pick(copy.legendProduction) }}</span>
+        </span>
+        <span class="legend-item">
+          <span class="tier-dot tier-dot--applied" aria-hidden="true"></span>
+          <span>{{ lang.pick(copy.legendApplied) }}</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="tech-matrix">
+      @for (category of categories; track category.id; let i = $index) {
+        <div class="tech-row" appScrollReveal [revealDelay]="i * 40">
+          <div class="tech-row-label">
+            <h3>{{ lang.pick(category.title) }}</h3>
+            <p>{{ lang.pick(category.subtitle) }}</p>
+          </div>
+
+          <ul class="tech-items">
+            @for (item of category.items; track item.name) {
+              <li
+                class="tech-item"
+                [class.tech-item--applied]="item.tier === 'applied'"
+                [title]="
+                  item.tier === 'production'
+                    ? lang.pick(copy.legendProduction)
+                    : lang.pick(copy.legendApplied)
+                "
+              >
+                <span
+                  class="tier-dot"
+                  [class.tier-dot--production]="item.tier === 'production'"
+                  [class.tier-dot--applied]="item.tier === 'applied'"
+                  aria-hidden="true"
+                ></span>
+                @if (item.iconClass) {
+                  <i [class]="item.iconClass + ' tech-icon'" aria-hidden="true"></i>
+                }
+                <span>{{ item.name }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

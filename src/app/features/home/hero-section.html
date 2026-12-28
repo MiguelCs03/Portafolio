@@ -1,0 +1,145 @@
+<section id="hero" class="hero-section" aria-labelledby="hero-heading">
+  <div class="mc-container hero-grid">
+    <!-- Left editorial column -->
+    <div class="hero-copy">
+      <div class="availability-pill">
+        <span class="availability-dot" aria-hidden="true"></span>
+        <span>{{ lang.pick(copy.availability) }}</span>
+      </div>
+
+      <p class="hero-greeting">{{ lang.pick(copy.greeting) }}</p>
+
+      <h1 id="hero-heading" class="hero-title">
+        {{ lang.pick(copy.headlineLead) }}
+        <em>{{ lang.pick(copy.headlineAccent) }}</em>
+      </h1>
+
+      <p class="hero-role-line">
+        <strong>{{ lang.pick(profile.role) }}</strong>
+        <span class="role-divider" aria-hidden="true">/</span>
+        <span>{{ lang.pick(profile.specialization) }}</span>
+      </p>
+
+      <p class="hero-summary">
+        {{ lang.pick(copy.summary) }}
+      </p>
+
+      <div class="hero-actions">
+        <a class="mc-btn mc-btn--primary" href="#projects">
+          <span>{{ lang.pick(copy.primaryCta) }}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
+
+        <a
+          class="mc-btn mc-btn--secondary"
+          [href]="profile.cvPath"
+          download="Miguel-Cesary-CV.pdf"
+          (click)="trackCvDownload()"
+        >
+          <span>{{ lang.pick(copy.secondaryCta) }}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+
+        <a class="mc-btn mc-btn--ghost" href="#contact">
+          {{ lang.pick(copy.tertiaryCta) }} →
+        </a>
+      </div>
+
+      <div class="hero-links" aria-label="Enlaces profesionales">
+        <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="social-link">
+          <i class="devicon-github-original" aria-hidden="true"></i>
+          <span>GitHub</span>
+        </a>
+        <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="social-link">
+          <i class="devicon-linkedin-plain" aria-hidden="true"></i>
+          <span>LinkedIn</span>
+        </a>
+        <a [href]="'mailto:' + profile.email" class="social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>{{ profile.email }}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right portrait editorial composition -->
+    <div class="hero-portrait-col">
+      <figure class="portrait-composition">
+        <div class="portrait-frame-wrap">
+          <div class="portrait-backdrop-frame" aria-hidden="true"></div>
+
+          <div class="portrait-stage">
+            <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+            <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
+            <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
+            <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+
+            @if (!portraitError()) {
+              <img
+                class="portrait-img"
+                [class.portrait-img--visible]="portraitLoaded()"
+                [src]="profile.portraitPath"
+                [alt]="lang.pick(copy.portraitAlt)"
+                width="480"
+                height="600"
+                fetchpriority="high"
+                decoding="async"
+                (load)="onPortraitLoad()"
+                (error)="onPortraitError()"
+              />
+            }
+
+            @if (!portraitLoaded()) {
+              <div
+                class="portrait-fallback"
+                role="img"
+                [attr.aria-label]="lang.pick(copy.portraitFallbackNote)"
+              >
+                <svg class="portrait-editorial-art" viewBox="0 0 360 450" fill="none" aria-hidden="true">
+                  <defs>
+                    <pattern id="editorialDots" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="2" cy="2" r="1" fill="currentColor" opacity="0.16" />
+                    </pattern>
+                  </defs>
+                  <rect width="360" height="450" fill="url(#editorialDots)" />
+                  <circle cx="180" cy="182" r="108" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />
+                  <circle cx="180" cy="182" r="76" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 5" />
+                  <line x1="36" y1="322" x2="324" y2="322" stroke="currentColor" stroke-opacity="0.15" stroke-width="1" />
+                  <line x1="180" y1="36" x2="180" y2="322" stroke="currentColor" stroke-opacity="0.09" stroke-width="1" />
+                </svg>
+
+                <div class="fallback-center">
+                  <span class="fallback-monogram">MC</span>
+                  <span class="fallback-name">{{ profile.brandName }}</span>
+                  <span class="fallback-sub">{{ lang.pick(copy.portraitRoleCaption) }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <figcaption class="portrait-caption">
+          <span>{{ lang.pick(copy.portraitRoleCaption) }}</span>
+          <span>{{ profile.coordinates }}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="mc-container hero-scroll-row">
+    <a class="scroll-cue" href="#about">
+      <span>{{ lang.pick(copy.scrollCue) }}</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M19 12l-7 7-7-7" />
+      </svg>
+    </a>
+  </div>
+</section>

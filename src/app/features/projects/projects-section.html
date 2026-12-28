@@ -1,0 +1,147 @@
+<section id="projects" class="mc-section mc-section--subtle" aria-labelledby="projects-heading">
+  <div class="mc-container">
+    <div class="projects-top" appScrollReveal>
+      <div class="projects-heading-wrap">
+        <p class="mc-eyebrow">
+          <span class="mc-eyebrow-index">{{ copy.index }}</span>
+          <span>{{ lang.pick(copy.eyebrow) }}</span>
+        </p>
+        <h2 id="projects-heading" class="mc-section-title">
+          {{ lang.pick(copy.title) }}
+        </h2>
+        <p class="mc-lead projects-intro">
+          {{ lang.pick(copy.intro) }}
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
+        @for (filter of filterOptions; track filter) {
+          <button
+            type="button"
+            role="tab"
+            class="filter-btn"
+            [class.filter-btn--active]="activeFilter() === filter"
+            [attr.aria-selected]="activeFilter() === filter"
+            (click)="setFilter(filter)"
+          >
+            {{ lang.pick(copy.filters[filter]) }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Featured large-format alternating editorial case studies -->
+    @if (featuredProjects().length > 0) {
+      <div class="featured-list">
+        @for (project of featuredProjects(); track project.id; let i = $index) {
+          <article
+            class="featured-case"
+            [class.featured-case--reverse]="i % 2 === 1"
+            appScrollReveal
+            [revealDelay]="i * 60"
+          >
+            <div class="case-media">
+              <button
+                type="button"
+                class="media-trigger"
+                (click)="openProject(project)"
+                [attr.aria-label]="project.title + ' — ' + lang.pick(copy.readCaseStudy)"
+              >
+                <app-project-visual [kind]="project.visualKind" />
+              </button>
+              <p class="media-caption">{{ lang.pick(project.visualCaption) }}</p>
+            </div>
+
+            <div class="case-copy">
+              <div class="case-meta">
+                <span class="case-index">{{ project.index }}</span>
+                <span class="case-category">{{ lang.pick(project.categoryLabel) }}</span>
+                <span class="case-year">{{ project.year }}</span>
+              </div>
+
+              <h3 class="case-title">{{ project.title }}</h3>
+              <p class="case-subtitle">{{ lang.pick(project.subtitle) }}</p>
+
+              <p class="case-problem">{{ lang.pick(project.responsibility) }}</p>
+              <p class="case-impact-line">{{ lang.pick(project.impact) }}</p>
+
+              <p class="case-stack">
+                @for (tech of project.technologies; track tech; let last = $last) {
+                  <span>{{ tech }}</span>@if (!last) {<span class="sep" aria-hidden="true">·</span>}
+                }
+              </p>
+
+              <div class="case-actions">
+                <button
+                  type="button"
+                  class="mc-btn mc-btn--primary"
+                  (click)="openProject(project)"
+                >
+                  {{ lang.pick(copy.readCaseStudy) }}
+                </button>
+
+                @for (link of project.links; track link.url) {
+                  <a
+                    class="mc-btn mc-btn--secondary"
+                    [href]="link.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{{ lang.pick(link.label) }}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+
+    <!-- Secondary structured editorial index -->
+    @if (secondaryProjects().length > 0) {
+      <div class="secondary-grid">
+        @for (project of secondaryProjects(); track project.id; let i = $index) {
+          <article class="secondary-case" appScrollReveal [revealDelay]="i * 60">
+            <div class="secondary-visual">
+              <app-project-visual [kind]="project.visualKind" />
+            </div>
+
+            <div class="secondary-body">
+              <div class="case-meta">
+                <span class="case-index">{{ project.index }}</span>
+                <span class="case-category">{{ lang.pick(project.categoryLabel) }}</span>
+              </div>
+
+              <h3 class="secondary-title">{{ project.title }}</h3>
+              <p class="secondary-desc">{{ lang.pick(project.responsibility) }}</p>
+
+              <p class="case-stack">
+                @for (tech of project.technologies; track tech; let last = $last) {
+                  <span>{{ tech }}</span>@if (!last) {<span class="sep" aria-hidden="true">·</span>}
+                }
+              </p>
+
+              <div class="secondary-footer">
+                <button
+                  type="button"
+                  class="text-action-btn"
+                  (click)="openProject(project)"
+                >
+                  {{ lang.pick(copy.readCaseStudy) }} →
+                </button>
+                @if (project.isPrivate) {
+                  <span class="private-tag">{{ lang.pick(copy.modal.privateBadge) }}</span>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+
+  @if (selectedProject(); as active) {
+    <app-project-detail-modal [project]="active" (closed)="closeProject()" />
+  }
+</section>

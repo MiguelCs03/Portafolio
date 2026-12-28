@@ -1,1 +1,10 @@
-/* Estilos específicos de la página del portafolio (el tema vive en styles.css). */
+﻿:host {
+  display: block;
+  min-height: 100svh;
+  background-color: var(--mc-bg);
+  color: var(--mc-ink);
+}
+
+.portfolio-main {
+  display: block;
+}

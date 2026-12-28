@@ -1,18 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00f5d4" />
-      <stop offset="100%" stop-color="#00d2ff" />
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#00f5d4" flood-opacity="0.6"/>
-    </filter>
-  </defs>
-  <path d="M 20 80 L 20 25 L 45 55 L 55 55 L 80 25 L 80 80" 
-        fill="none" 
-        stroke="url(#glowGrad)" 
-        stroke-width="12" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-        filter="url(#glow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#172B46" />
+  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#FAFAF8" stroke-opacity="0.16" stroke-width="1.25" />
+  <path d="M13.5 44V20L22.8 33.5L32 20V44" stroke="#FAFAF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M51 25.8C49.4 22.8 46.8 21 43.8 21C39.5 21 36.8 25.3 36.8 32C36.8 38.7 39.5 43 43.8 43C46.8 43 49.4 41.2 51 38.2" stroke="#6EB6CC" stroke-width="3.5" stroke-linecap="round" />
 </svg>
